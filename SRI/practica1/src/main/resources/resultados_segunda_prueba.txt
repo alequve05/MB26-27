@@ -1,0 +1,32 @@
+
+Queryid (Num):       30
+Total number of documents over all queries
+    Retrieved:     2506
+    Relevant:       696
+    Rel_ret:        440
+Interpolated Recall - Precision Averages:
+    at 0.00       0.9065 
+    at 0.10       0.7528 
+    at 0.20       0.6338 
+    at 0.30       0.5603 
+    at 0.40       0.4983 
+    at 0.50       0.4133 
+    at 0.60       0.3437 
+    at 0.70       0.2691 
+    at 0.80       0.1897 
+    at 0.90       0.0796 
+    at 1.00       0.0438 
+Average precision (non-interpolated) over all rel docs
+                  0.4039 
+Precision:
+  At    5 docs:   0.6000
+  At   10 docs:   0.5600
+  At   15 docs:   0.5044
+  At   20 docs:   0.4483
+  At   30 docs:   0.3678
+  At  100 docs:   0.1467
+  At  200 docs:   0.0733
+  At  500 docs:   0.0293
+  At 1000 docs:   0.0147
+R-Precision (precision after R (= num_rel for a query) docs retrieved):
+    Exact:        0.4402
