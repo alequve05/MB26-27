@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta Solr</title>
+    <style>
+        body {
+            margin: 20px;
+            font-family: Arial, sans-serif;
+            color: #222;
+            background-color: #fff;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 14px;
+            font-size: 24px;
+        }
+
+        .buscador {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 320px;
+            max-width: 100%;
+            padding: 6px 8px;
+            font-size: 14px;
+            border: 1px solid #999;
+        }
+
+        button {
+            padding: 6px 12px;
+            font-size: 14px;
+            border: 1px solid #888;
+            background-color: #eee;
+            color: #222;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e2e2e2;
+        }
+
+        .rag-box {
+            max-width: 820px;
+            margin-bottom: 22px;
+            padding: 12px 14px;
+            border: 1px solid #ccc;
+            background-color: #fafafa;
+        }
+
+        .rag-titulo {
+            margin: 0 0 6px 0;
+            font-size: 15px;
+            color: #1a4d8f;
+        }
+
+        .rag-texto {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #222;
+            white-space: pre-wrap;
+        }
+
+        .resultado {
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            max-width: 820px;
+        }
+
+        .titulo {
+            margin: 0 0 4px 0;
+            font-size: 17px;
+            color: #1a4d8f;
+        }
+
+        .descripcion {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.45;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Buscador Solr</h1>
+    <div class="buscador">
+        <input type="text" id="query" placeholder="Escribe tu consulta..." onkeydown="if (event.key === 'Enter') search()">
+        <button onclick="search()">Buscar</button>
+    </div>
+
+    <div id="rag-panel" class="rag-box" style="display: none;">
+        <h2 class="rag-titulo">Respuesta generada (RAG)</h2>
+        <p id="rag-respuesta" class="rag-texto"></p>
+    </div>
+
+    <div id="resultados"></div>
+
+    <script>
+        async function cargarResultadosSolr(query) {
+            const contenedor = document.getElementById('resultados');
+            contenedor.innerHTML = '<p>Buscando...</p>';
+
+            try {
+                const response = await fetch(`/api/query?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                contenedor.innerHTML = '';
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    contenedor.innerHTML = '<p>No se encontraron resultados.</p>';
+                    return;
+                }
+
+                data.forEach(doc => {
+                    const titulo = Array.isArray(doc.titulo) ? doc.titulo.join(' ') : (doc.titulo || 'Sin título');
+                    const descripcion = Array.isArray(doc.descripcion) ? doc.descripcion.join(' ') : (doc.descripcion || '');
+
+                    const item = document.createElement('div');
+                    item.className = 'resultado';
+
+                    const h3 = document.createElement('h3');
+                    h3.className = 'titulo';
+                    h3.textContent = titulo;
+
+                    const p = document.createElement('p');
+                    p.className = 'descripcion';
+                    p.textContent = descripcion;
+
+                    item.appendChild(h3);
+                    item.appendChild(p);
+                    contenedor.appendChild(item);
+                });
+            } catch (err) {
+                contenedor.innerHTML = '<p>Error al realizar la búsqueda.</p>';
+            }
+        }
+
+        async function cargarRespuestaRag(query) {
+            const panel = document.getElementById('rag-panel');
+            const textoRag = document.getElementById('rag-respuesta');
+
+            if (!query || !query.trim()) {
+                panel.style.display = 'none';
+                textoRag.textContent = '';
+                return;
+            }
+
+            panel.style.display = 'block';
+            textoRag.textContent = 'Generando respuesta con el modelo...';
+
+            try {
+                const response = await fetch(`/api/query/rag?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                textoRag.textContent = data.answer || 'No se recibió respuesta del RAG.';
+            } catch (err) {
+                textoRag.textContent = 'Error al consultar el servicio RAG.';
+            }
+        }
+
+        function search() {
+            const query = document.getElementById('query').value;
+            cargarResultadosSolr(query);
+            cargarRespuestaRag(query);
+        }
+    </script>
+</body>
+</html>

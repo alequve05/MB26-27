@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Buscador RAG con Solr + LLM</title>
+  <script src="/static/script.js" defer></script>
+</head>
+<body>
+  <h1>Pregúntale al sistema RAG</h1>
+  <input type="text" id="query" placeholder="Escribe tu pregunta" size="60">
+  <button onclick="sendQuery()">Consultar</button>
+  <h2>Respuesta:</h2>
+  <pre id="response" style="white-space: pre-wrap;"></pre>
+
+  <div id="debug-section" style="display: none; margin-top: 24px; padding: 12px; border: 1px solid #ccc; background: #f8f8f8;">
+    <h2>Modo TEST (Debug)</h2>
+    <h3>Contexto:</h3>
+    <pre id="debug-context" style="white-space: pre-wrap;"></pre>
+    <h3>Prompt:</h3>
+    <pre id="debug-prompt" style="white-space: pre-wrap;"></pre>
+    <h3>Respuesta del modelo:</h3>
+    <pre id="debug-answer" style="white-space: pre-wrap;"></pre>
+  </div>
+</body>
+</html>
