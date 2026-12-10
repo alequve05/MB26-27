@@ -1,0 +1,30 @@
+kidney, renal, nephric
+nephrology, renal medicine
+
+tumor, neoplasm, carcinoma, cancer, malignancy, malignant
+leukemia, leukaemia
+sarcoma, lymphoma
+
+heart, cardiac, myocardial, myocardiopathy
+blood, plasma, serum, corpuscle
+vessel, vascular, artery, vein, capillary
+
+lung, pulmonary, respiratory, bronchus, bronchial
+pneumonia, pneumonitis
+
+hemorrhage, bleeding, bloodloss
+thrombosis, thrombus, clot, clotting
+hemophilia, haemophilia
+anemia, anaemia
+
+parathyroid, parathormone, pth
+somatotropin, growth hormone, hgh
+steroid, corticosteroid, glucocorticoid, mineralocorticoid
+
+cell, cellular, tissue, histology, histological
+bone, osseous, osteogenesis, skeletal
+marrow, bone marrow
+
+angiocardiography, angiography, aortography, roentgenogram, x-ray, scan, scanning
+biopsy, excision
+therapy, treatment, therapeutics, palliative, palliation
